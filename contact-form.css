@@ -1,0 +1,18 @@
+/* Keep Gravity Forms look; hide honeypot; show inline errors. */
+#sensoria_contact_form .sensoria-hp {
+  position: absolute !important;
+  left: -10000px !important;
+  top: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+#sensoria-form-error {
+  color: #b00020;
+  margin: 0.75rem 0 0;
+  font-weight: 600;
+}
+#sensoria_contact_form button[type="submit"]:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}

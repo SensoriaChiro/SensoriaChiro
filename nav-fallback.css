@@ -1,0 +1,55 @@
+/* Sensoria static-site nav fallback: show Jet Menu dropdowns on hover/focus
+   (plugin CSS only reveals them when JS adds .jet-menu-hover). */
+@media (min-width: 1025px) {
+  .jet-menu .jet-menu-item:hover > .jet-sub-menu,
+  .jet-menu .jet-menu-item:focus-within > .jet-sub-menu,
+  .jet-menu .jet-menu-item.jet-menu-hover > .jet-sub-menu,
+  .jet-menu .jet-menu-item.sensoria-open > .jet-sub-menu,
+  .jet-menu .jet-menu-item:hover > .jet-sub-mega-menu,
+  .jet-menu .jet-menu-item:focus-within > .jet-sub-mega-menu,
+  .jet-menu .jet-menu-item.jet-menu-hover > .jet-sub-mega-menu,
+  .jet-menu .jet-menu-item.sensoria-open > .jet-sub-mega-menu,
+  .jet-menu .jet-sub-menu > li:hover > .jet-sub-menu,
+  .jet-menu .jet-sub-menu > li:focus-within > .jet-sub-menu,
+  .jet-menu .jet-sub-menu > li.jet-menu-hover > .jet-sub-menu,
+  .jet-menu .jet-sub-menu > li.sensoria-open > .jet-sub-menu {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* Elementor burger dropdown: plugin uses sibling selector + .elementor-active.
+   Do not honor --menu-height: Elementor JS often leaves it at 0 on a static copy. */
+@media (max-width: 1024px) {
+  .elementor-nav-menu--toggle .elementor-menu-toggle.elementor-active + .elementor-nav-menu__container,
+  .elementor-nav-menu--toggle .elementor-menu-toggle.sensoria-open + .elementor-nav-menu__container,
+  .elementor-nav-menu--toggle .elementor-menu-toggle.elementor-active + .elementor-nav-menu--dropdown,
+  .elementor-nav-menu--toggle .elementor-menu-toggle.sensoria-open + .elementor-nav-menu--dropdown {
+    max-height: 100vh !important;
+    height: auto !important;
+    transform: scaleY(1) !important;
+    overflow: auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    display: block !important;
+  }
+
+  .elementor-nav-menu--dropdown li.menu-item-has-children > ul.sub-menu {
+    display: none;
+  }
+  .elementor-nav-menu--dropdown li.menu-item-has-children.elementor-active > ul.sub-menu,
+  .elementor-nav-menu--dropdown li.menu-item-has-children.sensoria-open > ul.sub-menu {
+    display: block !important;
+  }
+}
+
+/* Elementor / Jet accordion + FAQ fallbacks in case original JS does not bind */
+.elementor-accordion .elementor-tab-content.elementor-active,
+.elementor-toggle .elementor-tab-content.elementor-active,
+.elementor-accordion .elementor-tab-content.sensoria-open,
+.elementor-toggle .elementor-tab-content.sensoria-open {
+  display: block !important;
+  height: auto !important;
+}
