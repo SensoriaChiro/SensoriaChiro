@@ -31,7 +31,7 @@ const GOOGLE_TIMEOUT_MS = 3000;
 const MAX_STORED_REVIEWS = 100;
 const READ_MORE_CHARS = 200; // the plugin shows a "Read more" button on longer reviews
 const KV_KEY = "state";
-const CACHE_KEY_BASE = "https://sensoria-reviews-cache.invalid/google-place-data-v2/";
+const CACHE_KEY_BASE = "https://sensoria-reviews-cache.invalid/google-place-data-v3/";
 
 let inflight = null; // de-duplicates simultaneous Google calls in one isolate
 
@@ -163,6 +163,7 @@ async function fetchFromGoogle(placeId, apiKey) {
       rating: Number(body.rating),
       count: Number(body.userRatingCount),
       reviews: normalizeReviews(body.reviews),
+      returnedTotal: Array.isArray(body.reviews) ? body.reviews.length : 0,
     };
     return isValidData(data) ? data : null;
   } catch (_) {
@@ -224,7 +225,16 @@ function mergeState(prev, fresh) {
   const reviews = [...byId.values()]
     .sort((a, b) => Date.parse(b.publishTime) - Date.parse(a.publishTime))
     .slice(0, MAX_STORED_REVIEWS);
-  return { v: 1, fetchedAt: Date.now(), rating: fresh.rating, count: fresh.count, reviews };
+  // lastReturned is a text-free log of what Google sent last time, handy for debugging.
+  const lastReturned = (fresh.reviews || []).map((r) => ({
+    id: r.id.slice(-10),
+    author: r.author,
+    rating: r.rating,
+    publishTime: r.publishTime,
+    textChars: r.text.length,
+    alreadyStatic: isStaticReview(r),
+  }));
+  return { v: 1, fetchedAt: Date.now(), rating: fresh.rating, count: fresh.count, reviews, lastReturned, lastReturnedTotal: fresh.returnedTotal };
 }
 
 function norm(t) {
