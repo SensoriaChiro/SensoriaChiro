@@ -1,8 +1,9 @@
 /**
  * Preview-only robots header. Production (apex pages.dev + custom domains)
- * is indexable. Preview alias and unique preview deployments stay noindex.
+ * is indexable. Branch previews and unique deployments stay noindex.
  */
-const PREVIEW_HOST = /^(preview|[a-f0-9]{8})\.sensoria-chiropractic-9ys\.pages\.dev$/i;
+// Any subdomain of the pages.dev host is a branch preview or a unique deployment.
+const PREVIEW_HOST = /^[a-z0-9-]+\.sensoria-website\.pages\.dev$/i;
 
 export async function onRequest(context) {
   const res = await context.next();
