@@ -27,11 +27,11 @@ const REFRESH_MS = 24 * 60 * 60 * 1000; // ask Google at most about once a day
 const EDGE_CACHE_SECONDS = 60 * 60; // per-data-center copy of the KV state, to spare KV reads
 const NO_KV_CACHE_SECONDS = 24 * 60 * 60; // without KV, the edge cache is the only memory
 const FAILURE_TTL_SECONDS = 15 * 60; // failed lookup: back off 15 min, keep static markup
-const GOOGLE_TIMEOUT_MS = 9000;
+const GOOGLE_TIMEOUT_MS = 3000;
 const MAX_STORED_REVIEWS = 100;
 const READ_MORE_CHARS = 200; // the plugin shows a "Read more" button on longer reviews
 const KV_KEY = "state";
-const CACHE_KEY_BASE = "https://sensoria-reviews-cache.invalid/google-place-data-v6/";
+const CACHE_KEY_BASE = "https://sensoria-reviews-cache.invalid/google-place-data-v4/";
 
 let inflight = null; // de-duplicates simultaneous Google calls in one isolate
 
@@ -159,26 +159,7 @@ async function fetchFromGoogle(placeId, apiKey) {
     );
     if (!r.ok) return null;
     const body = await r.json();
-    let diag;
-    if (!Array.isArray(body.reviews)) {
-      // TEMPORARY diagnostics: why did Google send no reviews?
-      diag = {};
-      try {
-        const r2 = await fetch("https://places.googleapis.com/v1/places/" + encodeURIComponent(placeId) + "?languageCode=en&regionCode=US", {
-          headers: { "X-Goog-Api-Key": apiKey, "X-Goog-FieldMask": "*" },
-          signal: controller.signal,
-        });
-        const b2 = await r2.json();
-        diag.en = { status: r2.status, keys: Object.keys(b2 || {}), nReviews: Array.isArray(b2.reviews) ? b2.reviews.length : null, err: b2.error ? String(b2.error.message).slice(0, 200) : undefined, name: b2.displayName && b2.displayName.text };
-      } catch (e) { diag.en = String(e).slice(0, 100); }
-      try {
-        const r3 = await fetch("https://maps.googleapis.com/maps/api/place/details/json?place_id=" + encodeURIComponent(placeId) + "&fields=reviews,rating,user_ratings_total&reviews_sort=newest&key=" + encodeURIComponent(apiKey), { signal: controller.signal });
-        const b3 = await r3.json();
-        diag.legacy = { status: r3.status, apiStatus: b3.status, err: b3.error_message ? String(b3.error_message).slice(0, 200) : undefined, nReviews: b3.result && Array.isArray(b3.result.reviews) ? b3.result.reviews.length : null };
-      } catch (e) { diag.legacy = String(e).slice(0, 100); }
-    }
     const data = {
-      diag,
       rating: Number(body.rating),
       count: Number(body.userRatingCount),
       reviews: normalizeReviews(body.reviews),
@@ -254,7 +235,7 @@ function mergeState(prev, fresh) {
     textChars: r.text.length,
     alreadyStatic: isStaticReview(r),
   }));
-  return { v: 1, fetchedAt: Date.now(), rating: fresh.rating, count: fresh.count, reviews, lastReturned, lastReturnedTotal: fresh.returnedTotal, responseKeys: fresh.responseKeys, diag: fresh.diag };
+  return { v: 1, fetchedAt: Date.now(), rating: fresh.rating, count: fresh.count, reviews, lastReturned, lastReturnedTotal: fresh.returnedTotal, responseKeys: fresh.responseKeys };
 }
 
 function norm(t) {
