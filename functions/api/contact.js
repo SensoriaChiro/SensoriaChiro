@@ -1,11 +1,11 @@
 /**
  * Sensoria contact form — Cloudflare Pages Function.
- * Sends to info@sensoriachiro.com via Resend, using the already-verified
- * cypheres.com sending domain (no Sensoria DNS changes).
+ * Sends to info@sensoriachiro.com via Resend, from the verified
+ * sensoriachiropractic.com sending domain (Sensoria's own Resend account).
  */
 const TO_EMAIL = "info@sensoriachiro.com";
-const FROM = "Sensoria Chiropractic <notifications@cypheres.com>";
-const PAGES_HOST = /(^|\.)sensoria-chiropractic-9ys\.pages\.dev$/i;
+const FROM = "Sensoria Chiropractic <notifications@sensoriachiropractic.com>";
+const PAGES_HOST = /(^|\.)sensoria-website\.pages\.dev$/i;
 const CUSTOM_HOSTS = new Set([
   "sensoriachiropractic.com",
   "www.sensoriachiropractic.com",
