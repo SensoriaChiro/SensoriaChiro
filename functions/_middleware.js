@@ -31,7 +31,7 @@ const GOOGLE_TIMEOUT_MS = 3000;
 const MAX_STORED_REVIEWS = 100;
 const READ_MORE_CHARS = 200; // the plugin shows a "Read more" button on longer reviews
 const KV_KEY = "state";
-const CACHE_KEY_BASE = "https://sensoria-reviews-cache.invalid/google-place-data-v3/";
+const CACHE_KEY_BASE = "https://sensoria-reviews-cache.invalid/google-place-data-v4/";
 
 let inflight = null; // de-duplicates simultaneous Google calls in one isolate
 
@@ -164,6 +164,7 @@ async function fetchFromGoogle(placeId, apiKey) {
       count: Number(body.userRatingCount),
       reviews: normalizeReviews(body.reviews),
       returnedTotal: Array.isArray(body.reviews) ? body.reviews.length : 0,
+      responseKeys: Object.keys(body || {}),
     };
     return isValidData(data) ? data : null;
   } catch (_) {
@@ -234,7 +235,7 @@ function mergeState(prev, fresh) {
     textChars: r.text.length,
     alreadyStatic: isStaticReview(r),
   }));
-  return { v: 1, fetchedAt: Date.now(), rating: fresh.rating, count: fresh.count, reviews, lastReturned, lastReturnedTotal: fresh.returnedTotal };
+  return { v: 1, fetchedAt: Date.now(), rating: fresh.rating, count: fresh.count, reviews, lastReturned, lastReturnedTotal: fresh.returnedTotal, responseKeys: fresh.responseKeys };
 }
 
 function norm(t) {
