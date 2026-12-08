@@ -1,0 +1,16 @@
+# Cloudflare Pages configuration for the sensoria-website project.
+# NOTE: once this file is deployed it is the source of truth for the project's bindings
+# (the dashboard shows them read-only). Secrets (RESEND_API_KEY, GOOGLE_PLACES_API_KEY)
+# are NOT stored here; they stay in the dashboard under Settings > Variables and Secrets.
+name = "sensoria-website"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+# Remembers the Google reviews already seen, so the slide-out panel can grow over time.
+[[kv_namespaces]]
+binding = "REVIEWS_KV"
+id = "1ad7c264c012441da76cc14f69e8f4cd" # sensoria-reviews (production)
+
+[[env.preview.kv_namespaces]]
+binding = "REVIEWS_KV"
+id = "b862bc10e4ad403194b21b83553c4a70" # sensoria-reviews-preview (branch previews)
