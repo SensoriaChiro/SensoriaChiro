@@ -31,7 +31,7 @@ const GOOGLE_TIMEOUT_MS = 9000;
 const MAX_STORED_REVIEWS = 100;
 const READ_MORE_CHARS = 200; // the plugin shows a "Read more" button on longer reviews
 const KV_KEY = "state";
-const CACHE_KEY_BASE = "https://sensoria-reviews-cache.invalid/google-place-data-v5/";
+const CACHE_KEY_BASE = "https://sensoria-reviews-cache.invalid/google-place-data-v6/";
 
 let inflight = null; // de-duplicates simultaneous Google calls in one isolate
 
@@ -165,7 +165,7 @@ async function fetchFromGoogle(placeId, apiKey) {
       diag = {};
       try {
         const r2 = await fetch("https://places.googleapis.com/v1/places/" + encodeURIComponent(placeId) + "?languageCode=en&regionCode=US", {
-          headers: { "X-Goog-Api-Key": apiKey, "X-Goog-FieldMask": "reviews,reviewSummary,displayName,id" },
+          headers: { "X-Goog-Api-Key": apiKey, "X-Goog-FieldMask": "*" },
           signal: controller.signal,
         });
         const b2 = await r2.json();
