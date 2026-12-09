@@ -1,9 +1,9 @@
-/about /meet-the-doctor/ 302
-/about/ /meet-the-doctor/ 302
-/about/why-us /why-us/ 302
-/about/why-us/ /why-us/ 302
-/services/humans /services/chiropractic-care/ 302
-/services/humans/ /services/chiropractic-care/ 302
+/about /meet-the-doctor/ 301
+/about/ /meet-the-doctor/ 301
+/about/why-us /why-us/ 301
+/about/why-us/ /why-us/ 301
+/services/humans /services/chiropractic-care/ 301
+/services/humans/ /services/chiropractic-care/ 301
 
 # SEO cleanup (301, permanent)
 # Duplicate animal chiropractic page merged into /services/animal-chiropractic/
