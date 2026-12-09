@@ -18,3 +18,7 @@
 /lp-pediatric/ /services/pediatric-care/ 301
 /meet-the-doctor/dr-nick-fischer /meet-the-doctor/ 301
 /meet-the-doctor/dr-nick-fischer/ /meet-the-doctor/ 301
+
+# Empty leftover page -> home
+/sensoria-chiropractic / 301
+/sensoria-chiropractic/ / 301
