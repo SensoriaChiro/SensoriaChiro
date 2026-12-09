@@ -24,7 +24,32 @@ const FAILURE_TTL_SECONDS = 15 * 60; // failed lookup: back off 15 min, keep sta
 const GOOGLE_TIMEOUT_MS = 3000;
 const CACHE_KEY_BASE = "https://sensoria-reviews-cache.invalid/google-place-rating/";
 
+// www.sensoriachiropractic.com -> sensoriachiropractic.com (permanent, path and
+// query kept). Only that exact host is redirected, so *.pages.dev previews and the
+// apex domain are never touched. GET/HEAD get a 301; other methods (e.g. the
+// contact form POST) get a 308 so the method and body survive the redirect.
+const WWW_HOST = "www.sensoriachiropractic.com";
+const APEX_ORIGIN = "https://sensoriachiropractic.com";
+
+function wwwRedirect(request) {
+  let url;
+  try {
+    url = new URL(request.url);
+  } catch (_) {
+    return null;
+  }
+  if (url.hostname.toLowerCase() !== WWW_HOST) return null;
+  const status = request.method === "GET" || request.method === "HEAD" ? 301 : 308;
+  return new Response(null, {
+    status,
+    headers: { Location: APEX_ORIGIN + url.pathname + url.search },
+  });
+}
+
 export async function onRequest(context) {
+  const redirect = wwwRedirect(context.request);
+  if (redirect) return redirect;
+
   const res = await context.next();
   const host = (context.request.headers.get("Host") || "").split(":")[0];
   const isPreview = PREVIEW_HOST.test(host);
@@ -52,7 +77,8 @@ export async function onRequest(context) {
 
 function isHtmlResponse(request, res) {
   if (request.method !== "GET" && request.method !== "HEAD") return false;
-  if (res.status !== 200) return false;
+  // 200 pages and the branded 404 page both carry the review badge.
+  if (res.status !== 200 && res.status !== 404) return false;
   const type = res.headers.get("Content-Type") || "";
   return /text\/html/i.test(type);
 }

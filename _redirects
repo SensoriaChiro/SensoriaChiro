@@ -1,6 +1,68 @@
-/about /meet-the-doctor/ 302
-/about/ /meet-the-doctor/ 302
-/about/why-us /why-us/ 302
-/about/why-us/ /why-us/ 302
-/services/humans /services/chiropractic-care/ 302
-/services/humans/ /services/chiropractic-care/ 302
+/about /meet-the-doctor/ 301
+/about/ /meet-the-doctor/ 301
+/about/why-us /why-us/ 301
+/about/why-us/ /why-us/ 301
+/services/humans /services/chiropractic-care/ 301
+/services/humans/ /services/chiropractic-care/ 301
+
+# SEO cleanup (301, permanent)
+# Duplicate animal chiropractic page merged into /services/animal-chiropractic/
+/animal-chiropractic /services/animal-chiropractic/ 301
+/animal-chiropractic/ /services/animal-chiropractic/ 301
+# Old WordPress URLs that still get search impressions
+/new-patients/intake-form /book-appointment/ 301
+/new-patients/intake-form/ /book-appointment/ 301
+/festival /events/ 301
+/festival/ /events/ 301
+/lp-pediatric /services/pediatric-care/ 301
+/lp-pediatric/ /services/pediatric-care/ 301
+/meet-the-doctor/dr-nick-fischer /meet-the-doctor/ 301
+/meet-the-doctor/dr-nick-fischer/ /meet-the-doctor/ 301
+
+# Empty leftover page -> home
+/sensoria-chiropractic / 301
+/sensoria-chiropractic/ / 301
+
+# Compressed images converted to WebP (old image URLs -> .webp)
+/wp-content/uploads/2020/05/Senoria-Chiropractic-Logo-no-frame-recolor.png /wp-content/uploads/2020/05/Senoria-Chiropractic-Logo-no-frame-recolor.webp 301
+/wp-content/uploads/2022/02/chiropractic-care-for-back-pain-1024x683.jpg /wp-content/uploads/2022/02/chiropractic-care-for-back-pain-1024x683.webp 301
+/wp-content/uploads/2022/02/chiropractic-care-for-migraines.jpg /wp-content/uploads/2022/02/chiropractic-care-for-migraines.webp 301
+/wp-content/uploads/2022/02/chiropractor-for-athletes-1024x683.jpg /wp-content/uploads/2022/02/chiropractor-for-athletes-1024x683.webp 301
+/wp-content/uploads/2022/02/knee-pain-treatment-1024x683.jpg /wp-content/uploads/2022/02/knee-pain-treatment-1024x683.webp 301
+/wp-content/uploads/2022/02/pediatric-chiropractor-1-1024x644.jpg /wp-content/uploads/2022/02/pediatric-chiropractor-1-1024x644.webp 301
+/wp-content/uploads/2022/02/treatment-for-work-injury-1024x683.jpg /wp-content/uploads/2022/02/treatment-for-work-injury-1024x683.webp 301
+/wp-content/uploads/2022/02/wellness-plan-1024x683.jpg /wp-content/uploads/2022/02/wellness-plan-1024x683.webp 301
+/wp-content/uploads/2022/02/whiplash-chiropractor-1024x681.jpg /wp-content/uploads/2022/02/whiplash-chiropractor-1024x681.webp 301
+/wp-content/uploads/2022/02/whiplash-treatment-1024x681.jpg /wp-content/uploads/2022/02/whiplash-treatment-1024x681.webp 301
+/wp-content/uploads/2022/03/cervical-labeled.png /wp-content/uploads/2022/03/cervical-labeled.webp 301
+/wp-content/uploads/2022/03/coccyx-labeled.png /wp-content/uploads/2022/03/coccyx-labeled.webp 301
+/wp-content/uploads/2022/03/full-spine-model-2-818x1024.png /wp-content/uploads/2022/03/full-spine-model-2-818x1024.webp 301
+/wp-content/uploads/2022/03/lumbar-labeled.png /wp-content/uploads/2022/03/lumbar-labeled.webp 301
+/wp-content/uploads/2022/03/sacrum-labeled.png /wp-content/uploads/2022/03/sacrum-labeled.webp 301
+/wp-content/uploads/2022/04/heel-pain-treatment.jpg /wp-content/uploads/2022/04/heel-pain-treatment.webp 301
+/wp-content/uploads/2022/04/knee-pain-from-overuse.jpg /wp-content/uploads/2022/04/knee-pain-from-overuse.webp 301
+/wp-content/uploads/2023/01/176853351_l.jpg /wp-content/uploads/2023/01/176853351_l.webp 301
+/wp-content/uploads/2023/01/poor-posture-issues-1.jpg /wp-content/uploads/2023/01/poor-posture-issues-1.webp 301
+/wp-content/uploads/2024/09/11111111111-1024x1024.png /wp-content/uploads/2024/09/11111111111-1024x1024.webp 301
+/wp-content/uploads/2024/09/65ea5766fef960e8e2042982_tempImagesa9kB2-p-2000-1024x768.jpg /wp-content/uploads/2024/09/65ea5766fef960e8e2042982_tempImagesa9kB2-p-2000-1024x768.webp 301
+/wp-content/uploads/2024/09/IMG_2419.jpg /wp-content/uploads/2024/09/IMG_2419.webp 301
+/wp-content/uploads/2024/09/IMG_3307.jpg /wp-content/uploads/2024/09/IMG_3307.webp 301
+/wp-content/uploads/2024/09/IMG_3912.jpeg /wp-content/uploads/2024/09/IMG_3912.webp 301
+/wp-content/uploads/2024/09/IMG_3913.jpg /wp-content/uploads/2024/09/IMG_3913.webp 301
+/wp-content/uploads/2024/09/IMG_4171-1024x768.jpg /wp-content/uploads/2024/09/IMG_4171-1024x768.webp 301
+/wp-content/uploads/2024/09/IMG_4171.jpg /wp-content/uploads/2024/09/IMG_4171.webp 301
+/wp-content/uploads/2024/09/IMG_5730-1.jpg /wp-content/uploads/2024/09/IMG_5730-1.webp 301
+/wp-content/uploads/2024/09/IMG_5741-1.jpg /wp-content/uploads/2024/09/IMG_5741-1.webp 301
+/wp-content/uploads/2024/09/IMG_5775-1.jpg /wp-content/uploads/2024/09/IMG_5775-1.webp 301
+/wp-content/uploads/2024/09/IMG_5795.jpg /wp-content/uploads/2024/09/IMG_5795.webp 301
+/wp-content/uploads/2024/09/IMG_5803.jpg /wp-content/uploads/2024/09/IMG_5803.webp 301
+/wp-content/uploads/2024/09/IMG_8503.jpeg /wp-content/uploads/2024/09/IMG_8503.webp 301
+/wp-content/uploads/2024/09/image-1.jpeg /wp-content/uploads/2024/09/image-1.webp 301
+/wp-content/uploads/2024/09/image.jpeg /wp-content/uploads/2024/09/image.webp 301
+/wp-content/uploads/2025/11/fa95ff4c-c9c3-4bca-af9b-f1fbf2c1791b_medium.png /wp-content/uploads/2025/11/fa95ff4c-c9c3-4bca-af9b-f1fbf2c1791b_medium.webp 301
+/wp-content/uploads/2025/11/laser-lz-30.png /wp-content/uploads/2025/11/laser-lz-30.webp 301
+/wp-content/uploads/2026/01/185767373_m-1024x829.png /wp-content/uploads/2026/01/185767373_m-1024x829.webp 301
+/wp-content/uploads/2026/01/82047555_m-e1769814034665-1024x840.png /wp-content/uploads/2026/01/82047555_m-e1769814034665-1024x840.webp 301
+/wp-content/uploads/2026/01/82047555_m-e1769814034665.png /wp-content/uploads/2026/01/82047555_m-e1769814034665.webp 301
+/wp-content/uploads/2026/03/142383654_m-1024x713.png /wp-content/uploads/2026/03/142383654_m-1024x713.webp 301
+/wp-content/uploads/2026/03/188595168_m-1-1024x717.png /wp-content/uploads/2026/03/188595168_m-1-1024x717.webp 301
