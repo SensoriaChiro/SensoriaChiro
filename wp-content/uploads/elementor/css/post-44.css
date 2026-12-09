@@ -7,3 +7,14 @@
 /* Start custom CSS for jet-mega-menu, class: .elementor-element-ccecddb */.jet-menu .jet-menu-item {
     margin-bottom: 0px!important;
 }/* End custom CSS */
+/* Header logo size (new wordmark): 260px on desktop, 220px on mobile, reduced only where the menu/buttons sit close */
+.elementor-44 .elementor-element.elementor-element-2ffe6df img{width:260px;max-width:none;height:auto;}
+@media (min-width:1043px) and (max-width:1149px){
+.elementor-44 .elementor-element.elementor-element-2ffe6df img{width:clamp(180px, calc(0.86 * (100vw - 1045px) + 180px), 260px);}
+}
+@media (min-width:793px) and (max-width:1024px){
+.elementor-44 .elementor-element.elementor-element-2ffe6df img{width:clamp(190px, calc(100vw - 610px), 260px);}
+}
+@media (max-width:767px){
+.elementor-44 .elementor-element.elementor-element-2ffe6df img{width:min(220px, calc(100vw - 135px));}
+}
