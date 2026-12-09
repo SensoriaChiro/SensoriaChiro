@@ -4,3 +4,17 @@
 /about/why-us/ /why-us/ 302
 /services/humans /services/chiropractic-care/ 302
 /services/humans/ /services/chiropractic-care/ 302
+
+# SEO cleanup (301, permanent)
+# Duplicate animal chiropractic page merged into /services/animal-chiropractic/
+/animal-chiropractic /services/animal-chiropractic/ 301
+/animal-chiropractic/ /services/animal-chiropractic/ 301
+# Old WordPress URLs that still get search impressions
+/new-patients/intake-form /book-appointment/ 301
+/new-patients/intake-form/ /book-appointment/ 301
+/festival /events/ 301
+/festival/ /events/ 301
+/lp-pediatric /services/pediatric-care/ 301
+/lp-pediatric/ /services/pediatric-care/ 301
+/meet-the-doctor/dr-nick-fischer /meet-the-doctor/ 301
+/meet-the-doctor/dr-nick-fischer/ /meet-the-doctor/ 301
