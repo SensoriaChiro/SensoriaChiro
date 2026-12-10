@@ -114,3 +114,22 @@ html, body {
 .elementor-widget.elementor-widget-icon-list .elementor-icon-list-icon {
     padding-top: 8px!important;
 }
+
+
+/***** CONTENT HEADING SPACING *****
+   Keep headings close to the paragraph they introduce, with a larger gap above
+   each heading so each section reads as its own block.
+   Scoped to body-content widgets only: header/nav, footer, author box,
+   blog card titles and the review badge are not affected. */
+.elementor-widget-text-editor :is(h2, h3, h4),
+.elementor-widget-theme-post-content :is(h2, h3, h4) {
+	margin-top: 2.25rem;
+	margin-bottom: 0.5rem !important;
+}
+.elementor-widget-text-editor > .elementor-widget-container > :is(h2, h3, h4):first-child,
+.elementor-widget-theme-post-content > .elementor-widget-container > :is(h2, h3, h4):first-child {
+	margin-top: 0.5rem;
+}
+.elementor-widget-heading :is(h2, h3, h4).elementor-heading-title:not(header *):not(footer *):not(.mb0 *) {
+	margin-bottom: 0.5rem !important;
+}
