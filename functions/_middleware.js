@@ -529,10 +529,13 @@ function hash12(s) {
   return ((h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0")).slice(0, 12);
 }
 
-// "in the last week", "3 weeks ago", "2 months ago", "a year ago"
+// "today", "yesterday", "4 days ago", "a week ago", "3 weeks ago", "2 months ago", "a year ago"
 function relativeTime(iso, now) {
   const days = Math.max(0, Math.floor((now - Date.parse(iso)) / 86400000));
-  if (days < 7) return "in the last week";
+  // Under a week, Google Maps style: "today", "yesterday", "N days ago".
+  if (days < 1) return "today";
+  if (days < 2) return "yesterday";
+  if (days < 7) return days + " days ago";
   if (days < 30) {
     const w = Math.floor(days / 7);
     return w === 1 ? "a week ago" : w + " weeks ago";
