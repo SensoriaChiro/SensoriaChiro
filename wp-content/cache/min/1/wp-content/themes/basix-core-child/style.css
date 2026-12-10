@@ -17,3 +17,49 @@
 .elementor-widget-heading :is(h2, h3, h4).elementor-heading-title:not(header *):not(footer *):not(.mb0 *) {
 	margin-bottom: 0.5rem !important;
 }
+
+
+/***** CONTENT HEADING SPACING (2) *****
+   Extra heading patterns so every section heading sits closer to the text
+   below it (about 8px) than to the section above it (about 36px). */
+
+/* h5/h6 used as section headings in body text */
+.elementor-widget-text-editor :is(h5, h6),
+.elementor-widget-theme-post-content :is(h5, h6) {
+	margin-top: 1.75rem;
+	margin-bottom: 0.5rem !important;
+}
+
+/* a heading that directly follows another heading stays tight to it */
+.elementor-widget-text-editor :is(h2, h3, h4, h5) + :is(h3, h4, h5, h6),
+.elementor-widget-theme-post-content :is(h2, h3, h4, h5) + :is(h3, h4, h5, h6) {
+	margin-top: 0.5rem;
+}
+
+/* Elementor heading widget placed right after a block of text in the same column */
+.elementor-widget-text-editor + .elementor-widget-heading,
+.elementor-widget-theme-post-content + .elementor-widget-heading {
+	margin-top: 2.25rem;
+}
+
+/* blog card titles (icon-box titles on the site are checklist items, left alone) */
+.elementor-post__title {
+	margin-bottom: 0.5rem !important;
+}
+
+/* bold one-line paragraphs used as sub-headings (class added in the HTML) */
+.elementor-widget-text-editor p.sensoria-subhead,
+.elementor-widget-theme-post-content p.sensoria-subhead {
+	margin-top: 2.25rem;
+	margin-bottom: 0.5rem !important;
+}
+.elementor-widget-text-editor p.sensoria-subhead:first-child,
+.elementor-widget-theme-post-content p.sensoria-subhead:first-child {
+	margin-top: 0;
+}
+
+/* a bold sub-heading directly after another one stays tight to it */
+.elementor-widget-text-editor p.sensoria-subhead + p.sensoria-subhead,
+.elementor-widget-theme-post-content p.sensoria-subhead + p.sensoria-subhead {
+	margin-top: 0.5rem;
+}
