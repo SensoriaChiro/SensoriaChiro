@@ -210,6 +210,15 @@ class ReplaceHtml {
   }
 }
 
+class SetLabel {
+  constructor(value) {
+    this.value = value;
+  }
+  element(el) {
+    el.setAttribute("aria-label", this.value);
+  }
+}
+
 function rewriteBadge(res, { rating, count }) {
   const ratingText = rating.toFixed(1);
   const badgeCount = count + (count === 1 ? " review" : " reviews");
@@ -221,5 +230,11 @@ function rewriteBadge(res, { rating, count }) {
     .on("#cbxr-widget .cbxr-summary-number", new ReplaceText(ratingText))
     .on("#cbxr-widget .cbxr-summary-count", new ReplaceText(summaryCount))
     .on("#cbxr-widget .cbxr-summary-stars", new ReplaceHtml(renderStars(rating, 18)))
+    // Google rating summary on /leave-a-review/ and /testimonials/ (static fallback
+    // markup is replaced the same way as the floating badge above).
+    .on(".sensoria-rp-summary .sensoria-rp-rating", new ReplaceText(ratingText))
+    .on(".sensoria-rp-summary .sensoria-rp-count", new ReplaceText(count + " Google " + (count === 1 ? "review" : "reviews")))
+    .on(".sensoria-rp-summary .sensoria-rp-stars", new ReplaceHtml(renderStars(rating, 22)))
+    .on(".sensoria-rp-summary", new SetLabel("Google rating " + ratingText + " from " + count + " reviews"))
     .transform(res);
 }

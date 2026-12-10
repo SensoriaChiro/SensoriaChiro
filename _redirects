@@ -70,3 +70,9 @@
 /wp-content/uploads/2026/01/82047555_m-e1769814034665.png /wp-content/uploads/2026/01/82047555_m-e1769814034665.webp 301
 /wp-content/uploads/2026/03/142383654_m-1024x713.png /wp-content/uploads/2026/03/142383654_m-1024x713.webp 301
 /wp-content/uploads/2026/03/188595168_m-1-1024x717.png /wp-content/uploads/2026/03/188595168_m-1-1024x717.webp 301
+
+# Review pages: old/guessed URLs -> /leave-a-review/
+/reviews /leave-a-review/ 301
+/reviews/ /leave-a-review/ 301
+/review-us /leave-a-review/ 301
+/review-us/ /leave-a-review/ 301
