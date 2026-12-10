@@ -70,6 +70,15 @@
 	margin-top: 0;
 }
 
+/* bold paragraphs used as sub-titles (p.sensoria-subhead, e.g. the numbered
+   exercises on the home-exercises post) that follow a paragraph or list:
+   about 24px above instead of 36px, matching h3 sub-headings.
+   A bold sub-title directly after another bold sub-title keeps the 8px rule below. */
+.elementor-widget-text-editor :is(p, ul, ol) + p.sensoria-subhead,
+.elementor-widget-theme-post-content :is(p, ul, ol) + p.sensoria-subhead {
+	margin-top: 1.5rem;
+}
+
 /* a bold sub-heading directly after another one stays tight to it */
 .elementor-widget-text-editor p.sensoria-subhead + p.sensoria-subhead,
 .elementor-widget-theme-post-content p.sensoria-subhead + p.sensoria-subhead {
