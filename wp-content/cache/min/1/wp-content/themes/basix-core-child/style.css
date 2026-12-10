@@ -30,6 +30,15 @@
 	margin-bottom: 0.5rem !important;
 }
 
+/* sub-level headings (h3, e.g. numbered steps and FAQ questions) that follow a
+   paragraph or list: about 24px above instead of 36px, so they sit between the
+   8px gap under them and the 36px gap above main section headings (h2).
+   A sub-heading directly under another heading keeps the 20px stacked rule below. */
+.elementor-widget-text-editor :is(p, ul, ol, figure, blockquote, table) + h3,
+.elementor-widget-theme-post-content :is(p, ul, ol, figure, blockquote, table) + h3 {
+	margin-top: 1.5rem;
+}
+
 /* a sub-heading that directly follows a section heading (stacked headings),
    e.g. the first FAQ question under "Frequently Asked Questions": about 20px
    between them, clearly more than the gap between the lines inside a
