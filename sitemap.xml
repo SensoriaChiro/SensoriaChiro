@@ -110,7 +110,7 @@
   </url>
   <url>
     <loc>https://sensoriachiropractic.com/services/athlete-care/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -242,13 +242,13 @@
   </url>
   <url>
     <loc>https://sensoriachiropractic.com/symptoms/hip-pain/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sensoriachiropractic.com/symptoms/knee-pain/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -428,6 +428,12 @@
   </url>
   <url>
     <loc>https://sensoriachiropractic.com/symptoms/foot-ankle-pain/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sensoriachiropractic.com/services/custom-foot-orthotics/</loc>
     <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
