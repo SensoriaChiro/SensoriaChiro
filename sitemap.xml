@@ -61,6 +61,12 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://sensoriachiropractic.com/payments/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://sensoriachiropractic.com/resources/blog/</loc>
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
