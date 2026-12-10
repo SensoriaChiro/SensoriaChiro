@@ -78,8 +78,10 @@ export async function onRequest(context) {
   if (isHtmlResponse(context.request, res) && context.env) {
     try {
       const data = await getReviewData(context);
-      if (data) out = rewriteReviews(res, data);
-      else out = blankStaticTimes(res); // no live data: never show the frozen "in the last week"
+      if (data) {
+        out = rewriteReviews(res, data);
+        out = await sortReviewCardsResponse(out, data); // newest first, undated cards last
+      } else out = blankStaticTimes(res); // no live data: never show the frozen "in the last week"
     } catch (_) {
       // never let the reviews widget break a page, but still drop the frozen dates
       try { out = blankStaticTimes(res); } catch (_) { out = res; }
@@ -472,6 +474,166 @@ function addStaticDateHandlers(rw, staticTimes, now) {
 
 function blankStaticTimes(res) {
   return addStaticDateHandlers(new HTMLRewriter(), [], Date.now()).transform(res);
+}
+
+/* ------------------------------------------------------- newest-first order */
+
+// Sorts the review cards inside every .cbxr-reviews-list (slide-out panel) and
+// .cbxr-inline-grid (/testimonials/ grid) newest-first by Google createTime. Cards with no
+// known date go last, in their original order. Other children (the panel's .cbxr-more
+// "See all reviews" line) keep their place after the cards. A string pass on the
+// already-rewritten HTML, so it covers injected and baked-in cards alike.
+const RAW_TEXT_TAGS = new Set(["script", "style", "textarea", "title"]);
+
+function scanDivs(html) {
+  const tokens = [];
+  const n = html.length;
+  let i = 0;
+  while (i < n) {
+    const lt = html.indexOf("<", i);
+    if (lt === -1) break;
+    if (html.startsWith("<!--", lt)) {
+      const e = html.indexOf("-->", lt + 4);
+      i = e === -1 ? n : e + 3;
+      continue;
+    }
+    const m = /^<(\/?)([a-zA-Z][a-zA-Z0-9-]*)/.exec(html.slice(lt, lt + 20));
+    if (!m) {
+      i = lt + 1;
+      continue;
+    }
+    let j = lt + m[0].length;
+    let q = "";
+    for (; j < n; j++) {
+      const c = html[j];
+      if (q) {
+        if (c === q) q = "";
+      } else if (c === '"' || c === "'") q = c;
+      else if (c === ">") break;
+    }
+    const tag = m[2].toLowerCase();
+    const closing = m[1] === "/";
+    if (!closing && RAW_TEXT_TAGS.has(tag)) {
+      const e = html.toLowerCase().indexOf("</" + tag, j + 1);
+      i = e === -1 ? n : e;
+      continue;
+    }
+    if (tag === "div") tokens.push({ start: lt, end: j + 1, closing });
+    i = j + 1;
+  }
+  return tokens;
+}
+
+function classOf(openTag) {
+  const cm = /\sclass\s*=\s*("([^"]*)"|'([^']*)')/i.exec(openTag);
+  const cls = cm ? (cm[2] !== undefined ? cm[2] : cm[3]) : "";
+  return cls.split(/\s+/);
+}
+
+function findContainers(html, tokens, className) {
+  const out = [];
+  for (let t = 0; t < tokens.length; t++) {
+    const tok = tokens[t];
+    if (tok.closing) continue;
+    if (!classOf(html.slice(tok.start, tok.end)).includes(className)) continue;
+    let depth = 0;
+    for (let u = t; u < tokens.length; u++) {
+      depth += tokens[u].closing ? -1 : 1;
+      if (depth === 0) {
+        out.push({ innerStart: tok.end, innerEnd: tokens[u].start });
+        break;
+      }
+    }
+  }
+  return out;
+}
+
+function directChildren(html, tokens, innerStart, innerEnd) {
+  const kids = [];
+  let depth = 0;
+  for (const tok of tokens) {
+    if (tok.start < innerStart) continue;
+    if (tok.start >= innerEnd) break;
+    if (!tok.closing) {
+      if (depth === 0) kids.push({ start: tok.start, cls: classOf(html.slice(tok.start, tok.end)), end: null });
+      depth++;
+    } else {
+      depth--;
+      if (depth === 0 && kids.length && kids[kids.length - 1].end === null) kids[kids.length - 1].end = tok.end;
+    }
+  }
+  return kids.filter((k) => k.end !== null);
+}
+
+function cardTime(cardHtml, dates) {
+  const m = /class="cbxr-review-author"[^>]*>([^<]*)</.exec(cardHtml);
+  if (!m) return null;
+  const t = dates.get(decodeEntities(m[1]).trim().toLowerCase());
+  return t === undefined ? null : t;
+}
+
+function reviewDateMap(data) {
+  const dates = new Map();
+  const st = data && Array.isArray(data.staticTimes) ? data.staticTimes : [];
+  STATIC_REVIEWS.forEach((s, i) => {
+    const t = Date.parse(st[i]);
+    if (Number.isFinite(t)) dates.set(s.author.trim().toLowerCase(), t);
+  });
+  for (const r of (data && data.reviews) || []) {
+    const t = Date.parse(r && r.createTime);
+    if (r && r.author && Number.isFinite(t)) dates.set(r.author.trim().toLowerCase(), t);
+  }
+  return dates;
+}
+
+function sortReviewCards(html, data) {
+  const dates = reviewDateMap(data);
+  if (!dates.size) return html;
+  const tokens = scanDivs(html);
+  const containers = [
+    ...findContainers(html, tokens, "cbxr-reviews-list"),
+    ...findContainers(html, tokens, "cbxr-inline-grid"),
+  ].sort((a, b) => b.innerStart - a.innerStart); // edit from the end so offsets stay valid
+  for (const c of containers) {
+    const kids = directChildren(html, tokens, c.innerStart, c.innerEnd);
+    const cards = kids.filter((k) => k.cls.includes("cbxr-review-card"));
+    if (cards.length < 2) continue;
+    // only reorder when the cards form one run at the start of the container
+    if (!cards.every((k, i) => kids[i] === k)) continue;
+    const ranked = cards.map((k, i) => ({ i, t: cardTime(html.slice(k.start, k.end), dates) }));
+    const sorted = ranked.slice().sort((a, b) => {
+      if (a.t !== null && b.t !== null) return b.t - a.t || a.i - b.i;
+      if (a.t !== null) return -1;
+      if (b.t !== null) return 1;
+      return a.i - b.i;
+    });
+    if (sorted.every((x, i) => x.i === i)) continue;
+    const gaps = [];
+    let cursor = c.innerStart;
+    for (const k of cards) {
+      gaps.push(html.slice(cursor, k.start));
+      cursor = k.end;
+    }
+    let rebuilt = "";
+    sorted.forEach((x, slot) => {
+      rebuilt += gaps[slot] + html.slice(cards[x.i].start, cards[x.i].end);
+    });
+    html = html.slice(0, c.innerStart) + rebuilt + html.slice(cursor);
+  }
+  return html;
+}
+
+async function sortReviewCardsResponse(res, data) {
+  const html = await res.text();
+  let sorted = html;
+  try {
+    sorted = sortReviewCards(html, data);
+  } catch (_) {
+    sorted = html;
+  }
+  const headers = new Headers(res.headers);
+  headers.delete("content-length");
+  return new Response(sorted, { status: res.status, statusText: res.statusText, headers });
 }
 
 /* --------------------------------------------------------------- render */
