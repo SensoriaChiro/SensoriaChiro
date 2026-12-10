@@ -1,1 +1,59 @@
 .section-padding{padding-top:100px;padding-bottom:100px}.section-padding-top{padding-top:100px;padding-bottom:0}.section-padding-bottom{padding-top:0;padding-bottom:100px}@media (max-width:767px){.section-padding{padding-top:40px;padding-bottom:40px}.section-padding-top{padding-top:40px}.section-padding-bottom{padding-bottom:40px}}h1,h2,h3,h4,h5,h6{margin-bottom:1.2rem!important}.mt0{margin-top:0!important}.mr0{margin-right:0!important}.mb0{margin-bottom:0!important}.mb0,.mb0 h1,.mb0 h2,.mb0 h3,.mb0 h4,.mb0 h5,.mb0 h6{margin-bottom:0!important}.ml0{margin-left:0!important}.pt0{padding-top:0!important}.pr0{padding-right:0!important}.pb0{padding-bottom:0!important}.pl0{padding-left:0!important}.tb0 .elementor-text-editor p:last-child{margin-bottom:0px!important}li:last-child{margin-bottom:16px}.wp-block-image{margin-bottom:1em;margin-left:0;margin-right:0}a.WriteAReviewButton__Button-sc-55ha4u-1.kpfLGq{color:white!important}html,body{max-width:100%;overflow-x:hidden}.elementor-widget .elementor-icon-list-item,.elementor-widget .elementor-icon-list-item a{align-items:start!important}.elementor-widget.elementor-widget-icon-list .elementor-icon-list-icon{padding-top:8px!important}
+
+/***** CONTENT HEADING SPACING *****
+   Keep headings close to the paragraph they introduce, with a larger gap above
+   each heading so each section reads as its own block.
+   Scoped to body-content widgets only: header/nav, footer, author box,
+   blog card titles and the review badge are not affected. */
+.elementor-widget-text-editor :is(h2, h3, h4),
+.elementor-widget-theme-post-content :is(h2, h3, h4) {
+	margin-top: 2.25rem;
+	margin-bottom: 0.5rem !important;
+}
+.elementor-widget-text-editor > .elementor-widget-container > :is(h2, h3, h4):first-child,
+.elementor-widget-theme-post-content > .elementor-widget-container > :is(h2, h3, h4):first-child {
+	margin-top: 0.5rem;
+}
+.elementor-widget-heading :is(h2, h3, h4).elementor-heading-title:not(header *):not(footer *):not(.mb0 *) {
+	margin-bottom: 0.5rem !important;
+}
+
+
+/***** CONTENT HEADING SPACING (2) *****
+   Extra heading patterns so every section heading sits closer to the text
+   below it (about 8px) than to the section above it (about 36px). */
+
+/* h5/h6 used as section headings in body text */
+.elementor-widget-text-editor :is(h5, h6),
+.elementor-widget-theme-post-content :is(h5, h6) {
+	margin-top: 1.75rem;
+	margin-bottom: 0.5rem !important;
+}
+
+/* a heading that directly follows another heading stays tight to it */
+.elementor-widget-text-editor :is(h2, h3, h4, h5) + :is(h3, h4, h5, h6),
+.elementor-widget-theme-post-content :is(h2, h3, h4, h5) + :is(h3, h4, h5, h6) {
+	margin-top: 0.5rem;
+}
+
+/* Elementor heading widget placed right after a block of text in the same column */
+.elementor-widget-text-editor + .elementor-widget-heading,
+.elementor-widget-theme-post-content + .elementor-widget-heading {
+	margin-top: 2.25rem;
+}
+
+/* blog card titles (icon-box titles on the site are checklist items, left alone) */
+.elementor-post__title {
+	margin-bottom: 0.5rem !important;
+}
+
+/* bold one-line paragraphs used as sub-headings (class added in the HTML) */
+.elementor-widget-text-editor p.sensoria-subhead,
+.elementor-widget-theme-post-content p.sensoria-subhead {
+	margin-top: 2.25rem;
+	margin-bottom: 0.5rem !important;
+}
+.elementor-widget-text-editor p.sensoria-subhead:first-child,
+.elementor-widget-theme-post-content p.sensoria-subhead:first-child {
+	margin-top: 0;
+}
