@@ -104,7 +104,7 @@
   </url>
   <url>
     <loc>https://sensoriachiropractic.com/services/auto-accident-care/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -344,13 +344,13 @@
   </url>
   <url>
     <loc>https://sensoriachiropractic.com/symptoms/whiplash/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://sensoriachiropractic.com/symptoms/work-injury/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -371,6 +371,24 @@
     <lastmod>2026-12-03</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://sensoriachiropractic.com/services/auto-accident-care/what-to-do-after-a-car-accident/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sensoriachiropractic.com/services/auto-accident-care/common-car-accident-injuries/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://sensoriachiropractic.com/symptoms/work-injury/what-to-expect/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://sensoriachiropractic.com/sciatica-in-tallahassee-what-may-help-between-visits/</loc>
