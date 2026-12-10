@@ -30,10 +30,13 @@
 	margin-bottom: 0.5rem !important;
 }
 
-/* a heading that directly follows another heading stays tight to it */
+/* a sub-heading that directly follows a section heading (stacked headings),
+   e.g. the first FAQ question under "Frequently Asked Questions": about 20px
+   between them, clearly more than the gap between the lines inside a
+   multi-line heading, and still less than the 36px section gap above */
 .elementor-widget-text-editor :is(h2, h3, h4, h5) + :is(h3, h4, h5, h6),
 .elementor-widget-theme-post-content :is(h2, h3, h4, h5) + :is(h3, h4, h5, h6) {
-	margin-top: 0.5rem;
+	margin-top: 1.25rem;
 }
 
 /* Elementor heading widget placed right after a block of text in the same column */
