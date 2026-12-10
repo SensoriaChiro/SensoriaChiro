@@ -57,3 +57,9 @@
 .elementor-widget-theme-post-content p.sensoria-subhead:first-child {
 	margin-top: 0;
 }
+
+/* a bold sub-heading directly after another one stays tight to it */
+.elementor-widget-text-editor p.sensoria-subhead + p.sensoria-subhead,
+.elementor-widget-theme-post-content p.sensoria-subhead + p.sensoria-subhead {
+	margin-top: 0.5rem;
+}
