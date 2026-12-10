@@ -19,6 +19,10 @@
 /meet-the-doctor/dr-nick-fischer /meet-the-doctor/ 301
 /meet-the-doctor/dr-nick-fischer/ /meet-the-doctor/ 301
 
+# Insurance & Payments: old payment options page merged into /payments/
+/resources/payment-options /payments/ 301
+/resources/payment-options/ /payments/ 301
+
 # Empty leftover page -> home
 /sensoria-chiropractic / 301
 /sensoria-chiropractic/ / 301
