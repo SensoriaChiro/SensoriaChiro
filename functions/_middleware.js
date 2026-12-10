@@ -34,13 +34,14 @@ const EDGE_CACHE_SECONDS = 10 * 60; // per-data-center copy, spares KV reads
 const FAILURE_TTL_SECONDS = 15 * 60; // after a failure, retry Google after ~15 min
 const GOOGLE_TIMEOUT_MS = 4000;
 const PLACES_TTL_SECONDS = 24 * 60 * 60;
-const KV_KEY = "gbp-state-v1";
+const KV_KEY = "gbp-state-v2"; // v2 adds staticTimes (dates of the 12 baked-in cards)
 const MAX_NEW_CARDS = 20;
+const MAX_REVIEW_PAGES = 4;
 const READ_MORE_CHARS = 200; // the plugin shows "Read more" on longer panel reviews
 // Fallback if none of the API reviews can be matched to the 12 static cards:
 // creation time of the newest static card (Mac Davison).
 const DEFAULT_SNAPSHOT_CUTOFF = "2026-10-24T17:21:52Z";
-const EDGE_KEY_GBP = "https://sensoria-reviews-cache.invalid/gbp-v1";
+const EDGE_KEY_GBP = "https://sensoria-reviews-cache.invalid/gbp-v2";
 const EDGE_KEY_PLACES = "https://sensoria-reviews-cache.invalid/google-place-rating/";
 
 // www.sensoriachiropractic.com -> sensoriachiropractic.com (permanent, path and
@@ -78,8 +79,10 @@ export async function onRequest(context) {
     try {
       const data = await getReviewData(context);
       if (data) out = rewriteReviews(res, data);
+      else out = blankStaticTimes(res); // no live data: never show the frozen "in the last week"
     } catch (_) {
-      out = res; // never let the reviews widget break a page
+      // never let the reviews widget break a page, but still drop the frozen dates
+      try { out = blankStaticTimes(res); } catch (_) { out = res; }
     }
   }
 
@@ -219,24 +222,41 @@ async function fetchGbp(env) {
     const token = (await tokenRes.json()).access_token;
     if (!token) return null;
 
-    // 2. Newest 50 reviews plus the overall rating and count.
+    // 2. All reviews (50 per page, follow nextPageToken; 94 today = 2 pages) plus the
+    //    overall rating and count, so the 12 baked-in cards can be dated too.
     const account = env.GBP_ACCOUNT || DEFAULT_GBP_ACCOUNT;
     const location = env.GBP_LOCATION || DEFAULT_GBP_LOCATION;
-    const url =
+    const base =
       "https://mybusiness.googleapis.com/v4/" + account + "/" + location +
       "/reviews?pageSize=50&orderBy=" + encodeURIComponent("updateTime desc");
-    const r = await fetchWithTimeout(url, { headers: { Authorization: "Bearer " + token } });
-    if (!r.ok) return null;
-    const body = await r.json();
-    const all = normalizeGbpReviews(body.reviews);
+    let body = null;
+    const rawReviews = [];
+    let pageToken = "";
+    for (let page = 0; page < MAX_REVIEW_PAGES; page++) {
+      const r = await fetchWithTimeout(
+        base + (pageToken ? "&pageToken=" + encodeURIComponent(pageToken) : ""),
+        { headers: { Authorization: "Bearer " + token } }
+      );
+      if (!r.ok) {
+        if (page === 0) return null;
+        break; // later page failed: use what we have
+      }
+      const b = await r.json();
+      if (page === 0) body = b;
+      if (Array.isArray(b.reviews)) rawReviews.push(...b.reviews);
+      pageToken = typeof b.nextPageToken === "string" ? b.nextPageToken : "";
+      if (!pageToken) break;
+    }
+    const all = normalizeGbpReviews(rawReviews);
     const data = {
       v: 1,
       source: "gbp",
       fetchedAt: Date.now(),
       rating: Number(body.averageRating),
       count: Number(body.totalReviewCount),
-      returned: Array.isArray(body.reviews) ? body.reviews.length : 0,
+      returned: rawReviews.length,
       reviews: selectNewReviews(all),
+      staticTimes: collectStaticTimes(all),
     };
     return isValidData(data) ? data : null;
   } catch (_) {
@@ -348,6 +368,112 @@ function isStaticReview(r) {
   );
 }
 
+/** Creation times of the 12 baked-in cards, looked up in the API's reviews (same author + opening text). */
+function collectStaticTimes(all) {
+  return STATIC_REVIEWS.map((s) => {
+    const hit = all.find((r) => r.text && matchesStatic(s, r));
+    return hit ? hit.createTime : null;
+  });
+}
+
+function matchesStatic(s, r) {
+  const text = norm(r.text).slice(0, 120);
+  if (!text) return false;
+  return (
+    s.author.trim().toLowerCase() === r.author.trim().toLowerCase() &&
+    (s.text === text || s.text.startsWith(text) || text.startsWith(s.text))
+  );
+}
+
+/**
+ * Fixes the time label of the 12 review cards baked into each page (the old plugin snapshot,
+ * frozen at "in the last week" or a raw timestamp). Each card is matched to its entry in
+ * STATIC_REVIEWS by author name plus opening text, and its .cbxr-review-time becomes the real
+ * relative date from Google (staticTimes, same order as STATIC_REVIEWS). If the date is unknown
+ * the label is blanked rather than showing a wrong one. Cards injected by this middleware
+ * (data-gbp="1") already carry the right date and are left alone.
+ * The author comes before the time label inside a card, so it is known by then.
+ */
+class StaticCardDates {
+  constructor(staticTimes, now) {
+    this.times = Array.isArray(staticTimes) ? staticTimes : [];
+    this.now = now;
+    this.card = null; // { injected, author, text, capture }
+  }
+  element(el) {
+    const cls = (el.getAttribute("class") || "").split(/\s+/);
+    if (el.tagName === "div" && cls.includes("cbxr-review-card")) {
+      const card = { injected: el.getAttribute("data-gbp") === "1", author: "", text: "", capture: null };
+      this.card = card;
+      el.onEndTag(() => {
+        if (this.card === card) this.card = null;
+      });
+      return;
+    }
+    const card = this.card;
+    if (!card || card.injected) return; // outside a card, or a card this middleware added
+    if (cls.includes("cbxr-review-author")) this.capture(el, card, "author");
+    else if (cls.includes("cbxr-review-text")) this.capture(el, card, "text");
+    else if (cls.includes("cbxr-review-time")) {
+      const idx = this.findStatic(card);
+      if (idx === -1) return; // not one of the baked-in cards
+      const iso = this.times[idx];
+      el.setInnerContent(iso && Number.isFinite(Date.parse(iso)) ? relativeTime(iso, this.now) : "");
+    }
+  }
+  capture(el, card, field) {
+    card.capture = field;
+    el.onEndTag(() => {
+      if (card.capture === field) card.capture = null;
+    });
+  }
+  text(t) {
+    if (this.card && this.card.capture) this.card[this.card.capture] += t.text;
+  }
+  findStatic(card) {
+    const author = decodeEntities(card.author).trim().toLowerCase();
+    if (!author) return -1;
+    const text = norm(decodeEntities(card.text)).slice(0, 120);
+    const sameAuthor = [];
+    STATIC_REVIEWS.forEach((st, i) => {
+      if (st.author.trim().toLowerCase() === author) sameAuthor.push(i);
+    });
+    if (!sameAuthor.length) return -1;
+    if (text) {
+      for (const i of sameAuthor) {
+        if (matchesStatic(STATIC_REVIEWS[i], { author, text })) return i;
+      }
+    }
+    // Text not seen yet (it follows the time label) or edited: fall back to the author
+    // when that author has exactly one baked-in card.
+    return sameAuthor.length === 1 ? sameAuthor[0] : -1;
+  }
+}
+
+function decodeEntities(s) {
+  return String(s)
+    .replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&#x27;|&apos;/gi, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&");
+}
+
+function addStaticDateHandlers(rw, staticTimes, now) {
+  const h = new StaticCardDates(staticTimes, now);
+  // One selector list, so the handler sees each node once (registering it per
+  // selector would deliver every text chunk once per matching selector).
+  return rw.on(
+    ".cbxr-review-card, .cbxr-review-card .cbxr-review-author, .cbxr-review-card .cbxr-review-text, .cbxr-review-card .cbxr-review-time",
+    h
+  );
+}
+
+function blankStaticTimes(res) {
+  return addStaticDateHandlers(new HTMLRewriter(), [], Date.now()).transform(res);
+}
+
 /* --------------------------------------------------------------- render */
 
 // Star markup copied from the plugin's own badge markup.
@@ -447,7 +573,7 @@ function renderPanelCard(r, now) {
     : "";
   const readMore = r.text.length > READ_MORE_CHARS ? '<button class="cbxr-read-more">Read more</button>' : "";
   return (
-    '<div class="cbxr-review-card" data-k="' + hash12("gbp:" + r.id) + '">\n' +
+    '<div class="cbxr-review-card" data-k="' + hash12("gbp:" + r.id) + '" data-gbp="1">\n' +
     '\t\t\t<div class="cbxr-review-header">\n\t\t\t\t\t\t\t\t\t' + avatar + '\n' +
     '\t\t\t\t<div class="cbxr-review-meta">\n' +
     '\t\t\t\t\t<strong class="cbxr-review-author">' + author + '</strong>\n' +
@@ -469,7 +595,7 @@ function renderGridCard(r) {
     ? '<img class="cbxr-review-avatar" src="' + photo + '"\n\t\t\t\t\t\t alt="' + author + '" referrerpolicy="no-referrer" />'
     : "";
   return (
-    '<div class="cbxr-review-card" data-k="' + hash12("gbp:" + r.id) + '">\n' +
+    '<div class="cbxr-review-card" data-k="' + hash12("gbp:" + r.id) + '" data-gbp="1">\n' +
     '\t\t\t<div class="cbxr-review-header">\n\t\t\t\t\t\t\t\t\t' + avatar + '\n' +
     '\t\t\t\t\t\t\t\t<div class="cbxr-review-meta">\n' +
     '\t\t\t\t\t<strong class="cbxr-review-author">' + author + '</strong>\n' +
@@ -548,6 +674,11 @@ function rewriteReviews(res, data) {
     }
   } catch (_) {
     // if the cards can't be built, the panel keeps its 12 static ones
+  }
+  try {
+    addStaticDateHandlers(rw, data.staticTimes, Date.now());
+  } catch (_) {
+    // leave static times as they are
   }
   return rw.transform(res);
 }
