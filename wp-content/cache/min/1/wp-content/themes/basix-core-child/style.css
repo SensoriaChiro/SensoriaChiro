@@ -30,10 +30,22 @@
 	margin-bottom: 0.5rem !important;
 }
 
-/* a heading that directly follows another heading stays tight to it */
+/* sub-level headings (h3, e.g. numbered steps and FAQ questions) that follow a
+   paragraph or list: about 24px above instead of 36px, so they sit between the
+   8px gap under them and the 36px gap above main section headings (h2).
+   A sub-heading directly under another heading keeps the 20px stacked rule below. */
+.elementor-widget-text-editor :is(p, ul, ol, figure, blockquote, table) + h3,
+.elementor-widget-theme-post-content :is(p, ul, ol, figure, blockquote, table) + h3 {
+	margin-top: 1.5rem;
+}
+
+/* a sub-heading that directly follows a section heading (stacked headings),
+   e.g. the first FAQ question under "Frequently Asked Questions": about 20px
+   between them, clearly more than the gap between the lines inside a
+   multi-line heading, and still less than the 36px section gap above */
 .elementor-widget-text-editor :is(h2, h3, h4, h5) + :is(h3, h4, h5, h6),
 .elementor-widget-theme-post-content :is(h2, h3, h4, h5) + :is(h3, h4, h5, h6) {
-	margin-top: 0.5rem;
+	margin-top: 1.25rem;
 }
 
 /* Elementor heading widget placed right after a block of text in the same column */
@@ -58,8 +70,17 @@
 	margin-top: 0;
 }
 
+/* bold paragraphs used as sub-titles (p.sensoria-subhead, e.g. the numbered
+   exercises on the home-exercises post) that follow a paragraph or list:
+   about 24px above instead of 36px, matching h3 sub-headings.
+   A bold sub-title directly after another bold sub-title keeps the 8px rule below. */
+.elementor-widget-text-editor :is(p, ul, ol) + p.sensoria-subhead,
+.elementor-widget-theme-post-content :is(p, ul, ol) + p.sensoria-subhead {
+	margin-top: 1.5rem;
+}
+
 /* a bold sub-heading directly after another one stays tight to it */
 .elementor-widget-text-editor p.sensoria-subhead + p.sensoria-subhead,
 .elementor-widget-theme-post-content p.sensoria-subhead + p.sensoria-subhead {
 	margin-top: 0.5rem;
-}
+}/* sub-headings (h3 and bold p.sensoria-subhead): margin-bottom -2px so the visible gap to the paragraph below is about 12-13px, less than the paragraph line spacing; h2 stays 8px */.elementor-widget-text-editor h3,.elementor-widget-theme-post-content h3,.elementor-widget-heading h3.elementor-heading-title:not(header *):not(footer *):not(.mb0 *),.elementor-widget-text-editor p.sensoria-subhead,.elementor-widget-theme-post-content p.sensoria-subhead{margin-bottom:-2px !important}
