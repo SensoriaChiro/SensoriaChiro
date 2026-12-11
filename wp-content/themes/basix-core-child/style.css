@@ -200,3 +200,16 @@ html, body {
 .elementor-widget-theme-post-content p.sensoria-subhead + p.sensoria-subhead {
 	margin-top: 0.5rem;
 }
+
+/* sub-headings (h3, e.g. numbered steps, and bold p.sensoria-subhead titles):
+   sit snug above the paragraph they introduce. Their 8px bottom margin plus the
+   line-height space under the letters left a visual gap of about 20-23px, wider
+   than the spacing between the paragraph's own lines (about 15px). -2px brings
+   the visible gap to about 12-13px. h2 keeps its 8px bottom margin. */
+.elementor-widget-text-editor h3,
+.elementor-widget-theme-post-content h3,
+.elementor-widget-heading h3.elementor-heading-title:not(header *):not(footer *):not(.mb0 *),
+.elementor-widget-text-editor p.sensoria-subhead,
+.elementor-widget-theme-post-content p.sensoria-subhead {
+	margin-bottom: -2px !important;
+}
