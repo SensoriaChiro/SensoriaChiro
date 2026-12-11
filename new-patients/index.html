@@ -235,10 +235,14 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <link rel='stylesheet' id='elementor-post-105-css' href='/wp-content/uploads/elementor/css/post-105.css' media='all' />
 <link rel='stylesheet' id='jet-elements-css' href='/wp-content/plugins/jet-elements/assets/css/jet-elements.css' media='all' />
 <style id="sensoria-np-review-links-css">
-/* New Patient Special only: move "Read Patient Testimonials" 24px closer to the review slider; add 24px below so the slider-to-gold-bar distance is unchanged. On narrow screens the removed stacked "Leave a Review" button (52px + 14px gap) is compensated with 66px extra below. */
-.sensoria-np-review-links{margin-top:-24px;}
-.sensoria-np-review-links .sensoria-np-review-links-wrap{padding-bottom:54px !important;}
-@media (max-width:559px){.sensoria-np-review-links .sensoria-np-review-links-wrap{padding-bottom:120px !important;}}
+/* New Patient Special only: "Read Patient Testimonials" sits ~36px below the review slider; spacing below the button absorbs the move (plus the removed stacked "Leave a Review" button on <=559px) so the slider-to-gold-bar distance is unchanged. */
+.sensoria-np-review-links{margin-top:-104px;}
+.sensoria-np-review-links .sensoria-np-review-links-wrap{padding-bottom:134px !important;}
+@media (max-width:767px){
+.sensoria-np-review-links{margin-top:-44px;}
+.sensoria-np-review-links .sensoria-np-review-links-wrap{padding-bottom:74px !important;}
+}
+@media (max-width:559px){.sensoria-np-review-links .sensoria-np-review-links-wrap{padding-bottom:140px !important;}}
 </style>
 </head>
 <body class="wp-singular page-template-default page page-id-284 page-parent wp-custom-logo wp-theme-basix-core wp-child-theme-basix-core-child jet-desktop-menu-active elementor-default elementor-template-full-width elementor-kit-45 elementor-page elementor-page-284 elementor-page-146">
