@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/wp-content/*",
+    "/wp-includes/*",
+    "/contact-form.css",
+    "/contact-form.js",
+    "/nav-fallback.css",
+    "/nav-fallback.js"
+  ]
+}
