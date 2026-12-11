@@ -84,3 +84,5 @@
 .elementor-widget-theme-post-content p.sensoria-subhead + p.sensoria-subhead {
 	margin-top: 0.5rem;
 }/* sub-headings (h3 and bold p.sensoria-subhead): margin-bottom -2px so the visible gap to the paragraph below is about 12-13px, less than the paragraph line spacing; h2 stays 8px */.elementor-widget-text-editor h3,.elementor-widget-theme-post-content h3,.elementor-widget-heading h3.elementor-heading-title:not(header *):not(footer *):not(.mb0 *),.elementor-widget-text-editor p.sensoria-subhead,.elementor-widget-theme-post-content p.sensoria-subhead{margin-bottom:-2px !important}
+
+/* CLEAN DASHES IN HEADINGS: flat-edged hyphens/dashes (like body text) in Copperplate headings; letters unchanged */@font-face{font-family:"SensoriaCleanDash";font-style:normal;font-weight:100 900;font-display:swap;src:url("/wp-content/uploads/2024/08/sensoria-clean-dash.woff2") format("woff2");unicode-range:U+002D, U+2010-2015;}.elementor-kit-45 :is(h1, h2, h3),h1, h2, h3{font-family:"SensoriaCleanDash", "Copperplate Gothic Bold", Sans-serif !important;}

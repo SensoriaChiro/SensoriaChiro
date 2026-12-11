@@ -213,3 +213,25 @@ html, body {
 .elementor-widget-theme-post-content p.sensoria-subhead {
 	margin-bottom: -2px !important;
 }
+
+/***** CLEAN DASHES IN HEADINGS *****
+   The heading font (Copperplate Gothic Bold) draws hyphens and dashes with
+   flared, pointed ends. "Sensoria Clean Dash" is a tiny font that only contains
+   the hyphen and dash characters (-, U+2010 to U+2015), drawn as flat-edged
+   bars like the Montserrat body text, with the same widths and vertical
+   position as the original Copperplate dashes. Putting it first in the heading
+   font-family swaps only those characters; every letter still comes from
+   Copperplate Gothic Bold, and spacing is unchanged.
+   Body text (Montserrat) already uses flat dashes and is not affected. */
+@font-face {
+	font-family: "SensoriaCleanDash";
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url("/wp-content/uploads/2024/08/sensoria-clean-dash.woff2") format("woff2");
+	unicode-range: U+002D, U+2010-2015;
+}
+.elementor-kit-45 :is(h1, h2, h3),
+h1, h2, h3 {
+	font-family: "SensoriaCleanDash", "Copperplate Gothic Bold", Sans-serif !important;
+}
