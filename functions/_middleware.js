@@ -485,10 +485,39 @@ function blankStaticTimes(res) {
 // already-rewritten HTML, so it covers injected and baked-in cards alike.
 const RAW_TEXT_TAGS = new Set(["script", "style", "textarea", "title"]);
 
+// Lower bound for the scan: the "<" that opens the earliest element whose class list can
+// contain "cbxr-reviews-list" or "cbxr-inline-grid" (either quote style), or html.length if
+// there is none. Everything before it is irrelevant to the sort, so it is never scanned.
+const CONTAINER_CLASS = /cbxr-(?:reviews-list|inline-grid)/g;
+function scanStart(html) {
+  let best = html.length;
+  CONTAINER_CLASS.lastIndex = 0;
+  let m;
+  while ((m = CONTAINER_CLASS.exec(html))) {
+    const lt = html.lastIndexOf("<", m.index);
+    if (lt === -1) continue;
+    const tag = html.slice(lt, m.index);
+    const dq = (tag.match(/"/g) || []).length;
+    const sq = (tag.match(/'/g) || []).length;
+    // the match must sit inside this tag and inside a quoted attribute value
+    if (tag.includes(">") || (dq % 2 === 0 && sq % 2 === 0)) continue;
+    if (lt < best) best = lt;
+    break; // matches come in order, so the first valid one is the earliest
+  }
+  return best;
+}
+
 function scanDivs(html) {
   const tokens = [];
   const n = html.length;
-  let i = 0;
+  let i = scanStart(html);
+  if (i >= n) return tokens;
+  // Lower-cased once (same length as html on every site page) so raw-text end tags can be
+  // found without re-lower-casing the rest of the page for every <script>/<style> tag.
+  // Only the part from the scan start on is ever searched.
+  const lower = html.slice(i).toLowerCase();
+  const sameLength = lower.length === n - i;
+  const scanFrom = i;
   while (i < n) {
     const lt = html.indexOf("<", i);
     if (lt === -1) break;
@@ -514,7 +543,11 @@ function scanDivs(html) {
     const tag = m[2].toLowerCase();
     const closing = m[1] === "/";
     if (!closing && RAW_TEXT_TAGS.has(tag)) {
-      const e = html.toLowerCase().indexOf("</" + tag, j + 1);
+      let e;
+      if (sameLength) {
+        e = lower.indexOf("</" + tag, j + 1 - scanFrom);
+        if (e !== -1) e += scanFrom;
+      } else e = html.toLowerCase().indexOf("</" + tag, j + 1);
       i = e === -1 ? n : e;
       continue;
     }
