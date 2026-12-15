@@ -1,3 +1,6 @@
+# www -> apex (permanent, path and query kept)
+https://www.sensoriachiropractic.com/* https://sensoriachiropractic.com/:splat 301
+
 /about /meet-the-doctor/ 301
 /about/ /meet-the-doctor/ 301
 /about/why-us /why-us/ 301

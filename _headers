@@ -1,0 +1,4 @@
+# Branch previews and unique deployments (<something>.sensoria-website.pages.dev) are not indexed.
+# Production (sensoria-website.pages.dev and the custom domain) stays indexable.
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex, nofollow
