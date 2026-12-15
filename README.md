@@ -5,7 +5,7 @@ Static copy of https://sensoriachiropractic.com, hosted on Cloudflare Pages (pro
 - `functions/api/contact.js` handles the contact form (Pages Function).
 - `_routes.json` sends only `/api/*` to Functions, so every page and asset is served as a plain static file (no Function CPU per page view).
 - `functions/api/reviews.js` (data in `functions/_lib/reviews-data.js`) returns live Google review data as JSON; `/reviews-live.js` (added to every page) fetches it and updates the page.
-- `_headers` marks branch previews noindex; `_redirects` also holds the www -> apex redirect.
+- `_headers` marks branch previews noindex; `_redirects` holds legacy URL redirects. Note: Pages `_redirects` cannot match on host, so the www -> apex redirect (previously done by the middleware) must be a Cloudflare Redirect Rule on the sensoriachiropractic.com zone.
 - `functions/_lib/static-reviews.js` lists the 12 review cards baked into every page, so live reviews never repeat them.
 - `_redirects` holds legacy URL redirects.
 
