@@ -250,3 +250,61 @@ h1, h2, h3 {
 		overflow-wrap: normal;
 	}
 }
+
+/***** BLOG POST TITLE ON TABLETS *****
+   On tablets (768px to 1024px) the blog post title (h1) stays at 56px, so
+   the long word "TALLAHASSEE:" ran past the right edge of the white title
+   card on narrower tablets (around 768-820px). The title now scales with
+   the screen width so "TALLAHASSEE:" ends inside the card with about the
+   same space on the right as on the left; it reaches the normal 56px again
+   near 900px, so wider tablets look the same as before.
+   Scoped to single blog posts (body.single-post) and tablet widths only. */
+@media (min-width: 768px) and (max-width: 1024px) {
+	body.single-post .elementor-location-single h1.elementor-heading-title {
+		font-size: clamp(40px, calc((100vw - 212px) / 12.33), 56px) !important;
+		overflow-wrap: normal;
+	}
+}
+
+/***** BLOG POSTS: FULL-WIDTH ARTICLE AND BOTTOM BOOKING BOX *****
+   On single blog posts the black "Book Your Appointment" sidebar box was
+   removed and its content (heading, "Get started on your path to optimal
+   health today!" and the Book Now button) now sits in the gray box at the
+   bottom of the post, replacing the "More Valuable Reading" heading.
+   With the sidebar gone, the white article card uses the full content width.
+   Scoped to single blog posts (body.single-post). */
+@media (min-width: 768px) {
+	body.single-post .elementor-146 .elementor-element.elementor-element-9e0a6fd {
+		width: 100%;
+	}
+}
+body.single-post .elementor-element-6f08b97 .elementor-widget-heading,
+body.single-post .elementor-element-6f08b97 .elementor-widget-text-editor,
+body.single-post .elementor-element-6f08b97 .elementor-widget-button {
+	text-align: center;
+}
+body.single-post .elementor-element-6f08b97 .elementor-element-500a998 .elementor-heading-title,
+body.single-post .elementor-element-6f08b97 .elementor-element-66f7ecf {
+	color: #000000;
+}
+body.single-post .elementor-element-6f08b97 .elementor-element-66f7ecf p {
+	margin: 10px 0 0;
+}
+body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 {
+	margin-top: 25px;
+}
+body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elementor-button {
+	background-color: #ffffff;
+	color: #000000;
+	fill: #000000;
+}
+body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elementor-button:hover,
+body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elementor-button:focus {
+	background-color: #dac893;
+	color: #ffffff;
+}
+body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elementor-button {
+	display: inline-block;
+	width: auto;
+	min-width: 220px;
+}
