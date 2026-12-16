@@ -235,3 +235,18 @@ html, body {
 h1, h2, h3 {
 	font-family: "SensoriaCleanDash", "Copperplate Gothic Bold", Sans-serif !important;
 }
+
+/***** BLOG POST TITLES ON PHONES *****
+   On narrow phones the long word "TALLAHASSEE:" in a blog post title (h1) is
+   wider than the title box and runs past its right edge. Below 768px wide,
+   shrink the blog post title so "TALLAHASSEE:" ends inside the white title
+   card with about the same space on the right as the title has on the left
+   (about 45px). The size scales with the screen width; the 20px minimum only
+   matters on screens narrower than about 295px.
+   Scoped to single blog posts (body.single-post), so other pages are unchanged. */
+@media (max-width: 767px) {
+	body.single-post .elementor-location-single h1.elementor-heading-title {
+		font-size: clamp(20px, calc((100vw - 121px) / 8.61), 40px) !important;
+		overflow-wrap: normal;
+	}
+}
