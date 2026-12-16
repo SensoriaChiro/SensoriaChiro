@@ -250,3 +250,17 @@ h1, h2, h3 {
 		overflow-wrap: normal;
 	}
 }
+
+/***** BLOG POST ARTICLE CARD ON TABLETS *****
+   On tablets (768px to 1024px) the white article card on single blog posts
+   kept its full column width even though it has 30px side margins, so it
+   spilled 30px into the sidebar and touched the black "Book Your Appointment"
+   box (worst around 768-820px, where the gap was 0). Letting the card shrink
+   below its content's minimum width restores the normal 60px gap, the same
+   as on wider screens and on the home-exercises post.
+   Scoped to single blog posts (body.single-post) and tablet widths only. */
+@media (min-width: 768px) and (max-width: 1024px) {
+	body.single-post .elementor-element-9e0a6fd > .elementor-widget-wrap {
+		min-width: 0;
+	}
+}
