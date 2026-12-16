@@ -240,11 +240,11 @@ h1, h2, h3 {
    On narrow phones the long word "TALLAHASSEE:" in a blog post title (h1) is
    wider than the title box and runs past its right edge. Below 768px wide,
    shrink the blog post title just enough for that word to fit (never below
-   26px), and allow a break inside a word only if it still cannot fit.
+   26px).
    Scoped to single blog posts (body.single-post), so other pages are unchanged. */
 @media (max-width: 767px) {
 	body.single-post .elementor-location-single h1.elementor-heading-title {
-		font-size: clamp(26px, calc((100vw - 100px) * 0.135), 40px) !important;
-		overflow-wrap: break-word;
+		font-size: clamp(26px, calc((100vw - 100px) * 0.128), 40px) !important;
+		overflow-wrap: normal;
 	}
 }
