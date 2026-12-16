@@ -264,3 +264,26 @@ h1, h2, h3 {
 		min-width: 0;
 	}
 }
+
+/***** BLOG POST TITLE AND BOOKING BOX HEADING ON TABLETS *****
+   On tablets (768px to 1024px) the blog post title (h1) stays at 56px, so
+   the long word "TALLAHASSEE:" ran past the right edge of the white title
+   card on narrower tablets (around 768-820px). The title now scales with
+   the screen width so "TALLAHASSEE:" ends inside the card with about the
+   same space on the right as on the left; it reaches the normal 56px again
+   near 900px, so wider tablets look the same as before.
+   In the black "Book Your Appointment" sidebar box, the heading
+   "BOOK YOUR APPOINTMENT" was wider than the box on tablets and
+   "APPOINTMENT" was cut off at the box edge (worst at 768px). The heading
+   now scales down so "APPOINTMENT" fits inside the black box.
+   Scoped to single blog posts (body.single-post) and tablet widths only. */
+@media (min-width: 768px) and (max-width: 1024px) {
+	body.single-post .elementor-location-single h1.elementor-heading-title {
+		font-size: clamp(40px, calc((100vw - 212px) / 12.33), 56px) !important;
+		overflow-wrap: normal;
+	}
+	body.single-post .elementor-element-b57c61e h3.elementor-heading-title {
+		font-size: clamp(12px, calc((100vw - 438px) / 22.9), 25.6px) !important;
+		overflow-wrap: normal;
+	}
+}
