@@ -103,3 +103,9 @@ body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elemento
 .elementor-8 .elementor-element.elementor-element-f1d16c2 > .elementor-background-overlay{background-image:linear-gradient(180deg, #B47C39BA 11%, #000000 92%) !important}
 /* links inside headings keep the heading color (not gold text) */
 .elementor-kit-45 .elementor-heading-title a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta),.elementor-kit-45 .elementor-widget-heading a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta){color:inherit !important}
+
+/* OLD PALE GOLD -> NEW SENSORIA GOLD, EVERYWHERE (Dec 24, 2026) */
+.elementor-kit-45,:root{--e-global-color-2c33a779:#B47C39 !important}
+.elementor-kit-45 button,.elementor-kit-45 input[type="button"],.elementor-kit-45 input[type="submit"],.elementor-kit-45 .elementor-button{border-color:#B47C39 !important}
+.elementor-8 .elementor-element.elementor-element-50b2c68 > .elementor-background-overlay{background-image:linear-gradient(0deg, var( --e-global-color-50148e83 ) 3%, #B47C39CF 100%) !important}
+body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elementor-button:hover,body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elementor-button:focus{background-color:#B47C39 !important}
