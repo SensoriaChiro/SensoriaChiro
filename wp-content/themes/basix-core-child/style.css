@@ -320,17 +320,17 @@ body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elemento
 
 /* header logo: stacked logo, sized so the header stays close to its old height */
 .elementor-44 .elementor-element.elementor-element-2ffe6df img {
-	width: 150px !important;
+	width: 180px !important;
 	height: auto !important;
 }
 @media (max-width: 1024px) and (min-width: 768px) {
 	.elementor-44 .elementor-element.elementor-element-2ffe6df img {
-		width: 130px !important;
+		width: 150px !important;
 	}
 }
 @media (max-width: 767px) {
 	.elementor-44 .elementor-element.elementor-element-2ffe6df img {
-		width: 110px !important;
+		width: 125px !important;
 	}
 }
 
@@ -341,7 +341,7 @@ body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elemento
 }
 
 /* gold font text -> new SENSORIA gold */
-.elementor-kit-45 a,
+.elementor-kit-45 a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta),
 .elementor-44 .elementor-element .jet-menu .jet-menu-item .top-level-link,
 .elementor-44 .elementor-element div.elementor-menu-toggle,
 .elementor-46 .elementor-element.elementor-element-62b63c3 .elementor-heading-title,
