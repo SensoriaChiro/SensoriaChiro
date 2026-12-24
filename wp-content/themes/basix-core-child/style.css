@@ -308,3 +308,64 @@ body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elemento
 	width: auto;
 	min-width: 220px;
 }
+
+/***** NEW LEAF LOGO PREVIEW (Dec 24, 2026) *****
+   Preview only: new Sensoria leaf logo (gold leaf above "SENSORIA", white
+   "CHIROPRACTIC") in the black header and black footer; the logo file has a
+   transparent background. Gold font text is changed from the old pale gold
+   #DAC893 to the new SENSORIA lettering gold #B47C39. Gold backgrounds,
+   borders and button fills keep #DAC893. The homepage hero photo overlay
+   uses the new gold tint with the same opacity as before.
+   !important is used because this stylesheet loads before the Elementor CSS. */
+
+/* header logo: stacked logo, sized so the header stays close to its old height */
+.elementor-44 .elementor-element.elementor-element-2ffe6df img {
+	width: 150px !important;
+	height: auto !important;
+}
+@media (max-width: 1024px) and (min-width: 768px) {
+	.elementor-44 .elementor-element.elementor-element-2ffe6df img {
+		width: 130px !important;
+	}
+}
+@media (max-width: 767px) {
+	.elementor-44 .elementor-element.elementor-element-2ffe6df img {
+		width: 110px !important;
+	}
+}
+
+/* footer logo */
+.elementor-46 .elementor-element.elementor-element-47f9588 img {
+	width: 240px !important;
+	height: auto !important;
+}
+
+/* gold font text -> new SENSORIA gold */
+.elementor-kit-45 a,
+.elementor-44 .elementor-element .jet-menu .jet-menu-item .top-level-link,
+.elementor-44 .elementor-element div.elementor-menu-toggle,
+.elementor-46 .elementor-element.elementor-element-62b63c3 .elementor-heading-title,
+.elementor-46 .elementor-element.elementor-element-5f9bca6 .elementor-heading-title,
+.elementor-46 .elementor-element.elementor-element-5c66192 .elementor-heading-title,
+:is(.elementor-8, .elementor-46) .elementor-element .elementor-icon-list-item:hover .elementor-icon-list-text,
+:is(.elementor-8, .elementor-46) .elementor-element .elementor-icon-list-item:hover .elementor-icon-list-icon i,
+.elementor-8 .elementor-element:is(.elementor-element-588a01d, .elementor-element-3da292f) .elementor-button:hover,,
+.elementor-8 .elementor-element:is(.elementor-element-588a01d, .elementor-element-3da292f) .elementor-button:focus,
+.elementor-146 .elementor-author-box__name {
+	color: #B47C39 !important;
+}
+.elementor-44 .elementor-element div.elementor-menu-toggle svg,
+:is(.elementor-8, .elementor-46) .elementor-element .elementor-icon-list-item:hover .elementor-icon-list-icon svg,
+.elementor-8 .elementor-element:is(.elementor-element-588a01d, .elementor-element-3da292f) .elementor-button:hover svg,,
+.elementor-8 .elementor-element:is(.elementor-element-588a01d, .elementor-element-3da292f) .elementor-button:focus svg {
+	fill: #B47C39 !important;
+}
+/* inline gold text (book appointment page: "Humans" / "Animals") */
+[style*="color: #dac893"] {
+	color: #B47C39 !important;
+}
+
+/* homepage hero photo overlay: old tint #DAC893 at 73% opacity -> new gold #B47C39 at 73% */
+.elementor-8 .elementor-element.elementor-element-f1d16c2 > .elementor-background-overlay {
+	background-image: linear-gradient(180deg, #B47C39BA 11%, #000000 92%) !important;
+}
