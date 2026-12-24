@@ -300,7 +300,7 @@ body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elemento
 }
 body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elementor-button:hover,
 body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elementor-button:focus {
-	background-color: #dac893;
+	background-color: #B47C39;
 	color: #ffffff;
 }
 body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elementor-button {
@@ -349,14 +349,14 @@ body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elemento
 .elementor-46 .elementor-element.elementor-element-5c66192 .elementor-heading-title,
 :is(.elementor-8, .elementor-46) .elementor-element .elementor-icon-list-item:hover .elementor-icon-list-text,
 :is(.elementor-8, .elementor-46) .elementor-element .elementor-icon-list-item:hover .elementor-icon-list-icon i,
-.elementor-8 .elementor-element:is(.elementor-element-588a01d, .elementor-element-3da292f) .elementor-button:hover,,
+.elementor-8 .elementor-element:is(.elementor-element-588a01d, .elementor-element-3da292f) .elementor-button:hover,
 .elementor-8 .elementor-element:is(.elementor-element-588a01d, .elementor-element-3da292f) .elementor-button:focus,
 .elementor-146 .elementor-author-box__name {
 	color: #B47C39 !important;
 }
 .elementor-44 .elementor-element div.elementor-menu-toggle svg,
 :is(.elementor-8, .elementor-46) .elementor-element .elementor-icon-list-item:hover .elementor-icon-list-icon svg,
-.elementor-8 .elementor-element:is(.elementor-element-588a01d, .elementor-element-3da292f) .elementor-button:hover svg,,
+.elementor-8 .elementor-element:is(.elementor-element-588a01d, .elementor-element-3da292f) .elementor-button:hover svg,
 .elementor-8 .elementor-element:is(.elementor-element-588a01d, .elementor-element-3da292f) .elementor-button:focus svg {
 	fill: #B47C39 !important;
 }
@@ -409,4 +409,48 @@ body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elemento
 body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elementor-button:hover,
 body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elementor-button:focus {
 	background-color: #B47C39 !important;
+}
+
+/***** KEEP TEXT READABLE ON THE NEW GOLD (Dec 24, 2026) *****
+   The gold font text rule above also recolored links that sit on gold
+   backgrounds and were white (or dark gray) before: the dropdown and
+   mobile/tablet menu items (white on gold), the Symptoms mega menu, and
+   inline links inside gold boxes. With the boxes now the new gold, gold
+   link text disappeared into the background, so these links get their
+   original colors back. Hover colors are unchanged. */
+
+/* dropdown menus (desktop) and the tablet/mobile menu: white text on gold */
+.elementor-kit-45 .elementor-44 .jet-menu li.jet-sub-menu-item a.sub-level-link:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta),
+.elementor-kit-45 .elementor-44 .jet-menu li.jet-sub-menu-item a.sub-level-link .jet-menu-title:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta),
+.elementor-kit-45 .elementor-44 .elementor-nav-menu--dropdown a.elementor-item:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta),
+.elementor-kit-45 .elementor-44 .elementor-nav-menu--dropdown a.elementor-sub-item:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta){
+	color: #FFFFFF !important;
+}
+
+/* links inside gold boxes whose text is white */
+.elementor-kit-45 .elementor-element.elementor-element-cc81db2 a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta),
+.elementor-kit-45 .elementor-element.elementor-element-251f56dd a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta),
+.elementor-kit-45 .elementor-element.elementor-element-34512c14 a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta),
+.elementor-kit-45 .elementor-element.elementor-element-3ba7066 a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta),
+.elementor-kit-45 .elementor-element.elementor-element-7e89358 a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta),
+.elementor-kit-45 .elementor-element.elementor-element-f8fea91 a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta),
+.elementor-kit-45 .elementor-element.elementor-element-1a49c966 a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta),
+.elementor-kit-45 .elementor-element.elementor-element-61ee3c57 a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta),
+.elementor-kit-45 .elementor-element.elementor-element-7408f320 a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta) {
+	color: #FFFFFF !important;
+}
+
+/* Why Us mission quote: link was the dark gray accent color */
+.elementor-kit-45 .elementor-element.elementor-element-3f51b35 a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta) {
+	color: #58585A !important;
+}
+
+/* Symptoms mega menu (gold background): list links and text were white */
+.elementor-kit-45 .elementor-element.elementor-element-585334d .elementor-icon-list-item:not(:hover) a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta),
+.elementor-kit-45 .elementor-element.elementor-element-585334d .elementor-icon-list-item:not(:hover) .elementor-icon-list-text,
+.elementor-kit-45 .elementor-element.elementor-element-585334d .elementor-icon-list-item:not(:hover) .elementor-icon-list-icon i {
+	color: #FFFFFF !important;
+}
+.elementor-kit-45 .elementor-element.elementor-element-585334d .elementor-icon-list-item:not(:hover) .elementor-icon-list-icon svg {
+	fill: #FFFFFF !important;
 }
