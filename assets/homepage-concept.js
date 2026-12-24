@@ -7,7 +7,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 // Live Google reviews. If the endpoint is slow or empty the printed cards stay.
 var grid=document.getElementById('review-grid');
 var ctl=window.AbortController?new AbortController():null;
-if(ctl)setTimeout(function(){ctl.abort()},6000);
+if(ctl)setTimeout(function(){ctl.abort()},12000);
 fetch('/api/reviews',ctl?{signal:ctl.signal}:{}).then(function(r){return r.ok?r.json():null}).then(function(data){
  if(!data||data.live===false)return;
  function all(s,v){document.querySelectorAll(s).forEach(function(e){e.textContent=v})}
