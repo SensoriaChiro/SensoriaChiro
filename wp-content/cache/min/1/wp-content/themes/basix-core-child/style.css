@@ -102,4 +102,4 @@ body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elemento
 [style*="color: #dac893"]{color:#B47C39 !important}
 .elementor-8 .elementor-element.elementor-element-f1d16c2 > .elementor-background-overlay{background-image:linear-gradient(180deg, #B47C39BA 11%, #000000 92%) !important}
 /* links inside headings keep the heading color (not gold text) */
-.elementor-heading-title a,.elementor-widget-heading a{color:inherit !important}
+.elementor-kit-45 .elementor-heading-title a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta),.elementor-kit-45 .elementor-widget-heading a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta){color:inherit !important}

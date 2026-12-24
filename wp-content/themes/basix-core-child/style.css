@@ -372,7 +372,7 @@ body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elemento
 
 /* links inside headings (e.g. the Back Pain / Neck / Migraines card titles) keep the
    heading's own color, as before; they were not gold font text */
-.elementor-heading-title a,
-.elementor-widget-heading a {
+.elementor-kit-45 .elementor-heading-title a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta),
+.elementor-kit-45 .elementor-widget-heading a:not(.elementor-button):not(.elementor-icon):not(.make-column-clickable-link):not(.cbxr-cta-btn):not(.cbxr-source-link):not(.itemLinkClasses):not(.elementor-cta) {
 	color: inherit !important;
 }
