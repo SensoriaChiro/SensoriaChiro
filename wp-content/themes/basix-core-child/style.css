@@ -369,3 +369,10 @@ body.single-post .elementor-element-6f08b97 .elementor-element-955f6e5 .elemento
 .elementor-8 .elementor-element.elementor-element-f1d16c2 > .elementor-background-overlay {
 	background-image: linear-gradient(180deg, #B47C39BA 11%, #000000 92%) !important;
 }
+
+/* links inside headings (e.g. the Back Pain / Neck / Migraines card titles) keep the
+   heading's own color, as before; they were not gold font text */
+.elementor-heading-title a,
+.elementor-widget-heading a {
+	color: inherit !important;
+}
