@@ -71,10 +71,10 @@ h1{font-size:clamp(72px,9vw,132px);line-height:.9;letter-spacing:-.02em;margin:2
 .note{font-size:14px;color:var(--sand);margin-bottom:32px}
 
 .why{position:relative;padding:150px 0 130px;overflow:hidden}
-.why .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.3) saturate(.7)}
+.why .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.42) saturate(.75)}
 .why:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(10,10,9,.55),rgba(10,10,9,.94))}
 .why .wrap{position:relative;z-index:1}
-.why blockquote{font-size:clamp(44px,5.6vw,80px);line-height:1.08;max-width:1050px;margin:36px 0 90px}
+.why blockquote{font-size:clamp(44px,5.6vw,80px);line-height:1.08;max-width:1050px;margin:36px 0 90px;text-wrap:balance}
 .why ol{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--gold)}
 .why li{padding:30px 30px 0 0}.why li+li{padding-left:30px;border-left:1px solid var(--hair)}
 .why li span{font:italic 400 40px var(--serif);color:var(--gold)}
