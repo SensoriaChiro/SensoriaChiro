@@ -141,7 +141,8 @@ h1{font-size:clamp(64px,6.6vw,98px);line-height:.98;letter-spacing:-.015em;margi
 /* visit */
 .visit{padding:120px 0}
 .visit .wrap{display:grid;grid-template-columns:6fr 6fr;gap:80px;align-items:center}
-.visit h2{margin:28px 0 8px;white-space:nowrap;font-size:clamp(40px,4.4vw,64px)}
+.visit h2{margin:28px 0 8px;font-size:clamp(40px,4.2vw,58px);line-height:1.08}
+.visit h2 em{display:block}
 .visit address{color:var(--sand);font-size:19px;margin-bottom:36px}
 .hours div{grid-template-columns:240px 1fr}.hours dt em{font-style:normal;color:var(--sand);margin-left:8px}
 .visit figure{border:1px solid var(--gold);padding:12px;background:var(--c1)}
