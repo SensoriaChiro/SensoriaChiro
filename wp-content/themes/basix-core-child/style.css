@@ -214,6 +214,11 @@ html, body {
 	margin-bottom: -2px !important;
 }
 
+/* Privacy policy: first messaging subtitle directly below the messaging section title */
+body.page-id-450 .elementor-element-421993f p.sensoria-subhead + p.sensoria-subhead {
+	margin-top: 1.25rem;
+}
+
 /***** CLEAN DASHES IN HEADINGS *****
    The heading font (Copperplate Gothic Bold) draws hyphens and dashes with
    flared, pointed ends. "Sensoria Clean Dash" is a tiny font that only contains
