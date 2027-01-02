@@ -140,13 +140,19 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-NCFRL58R');</script>
 <!-- End Google Tag Manager -->
 <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-32HSNFLPFE"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-32HSNFLPFE');
+  (function () {
+    if ((location.hostname === 'sensoriachiropractic.com' || location.hostname === 'www.sensoriachiropractic.com') && !navigator.webdriver && !/HeadlessChrome/i.test(navigator.userAgent)) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function gtag(){dataLayer.push(arguments);};
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-32HSNFLPFE';
+      document.head.appendChild(s);
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-32HSNFLPFE');
+    }
+  })();
 </script>
 <script type="application/ld+json">{
     "@context": "https://schema.org",
